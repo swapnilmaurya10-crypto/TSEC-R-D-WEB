@@ -1,0 +1,6 @@
+{
+  "name": "Research and Development Cell",
+  "description": "The official Research and Development Cell website of Thakur Shyamnarayan Engineering College (TSEC), showcasing research priorities, achievements, patents, and collaborations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
