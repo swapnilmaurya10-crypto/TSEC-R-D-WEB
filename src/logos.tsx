@@ -14,18 +14,16 @@ interface LogoProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   height?: string | number;
 }
 
-// TSEC Shield Logo: Using exact requested direct image URL:
-// https://iic.tsecmumbai.in/static/media/TsecLogo.d60cc6b30c8f8dbd8596.png
+// TSEC Shield Logo: Official Thakur Shyamnarayan Engineering College crest
 export const TsecLogo: React.FC<LogoProps> = ({ width, height, className, style, ...props }) => {
   return (
     <img
-      src={getProxiedImageUrl("https://iic.tsecmumbai.in/static/media/TsecLogo.d60cc6b30c8f8dbd8596.png")}
-      alt="TSEC Logo"
+      src="/assets/aistudio/tsec-logo_25fc05d1.webp"
+      alt="Thakur Shyamnarayan Engineering College Logo"
       width={width || "100"}
       height={height || "100"}
       className={className}
       style={style}
-      referrerPolicy="no-referrer"
       {...props}
     />
   );
@@ -37,7 +35,7 @@ interface RdLogoProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   hideText?: boolean;
 }
 
-// R&D Cell Emblem: Using exact requested direct image URL:
+// R&D Cell Emblem: Using exact requested direct image URL with white background:
 // https://lh3.googleusercontent.com/d/1NHyAVJIm57ymACTqKuvdErZ4-sWOulro
 export const RdLogo: React.FC<RdLogoProps> = ({ width, height, className, style, hideText, ...props }) => {
   return (
@@ -46,7 +44,7 @@ export const RdLogo: React.FC<RdLogoProps> = ({ width, height, className, style,
       alt="R&D Cell Logo"
       width={width || "100"}
       height={height || "100"}
-      className={className}
+      className={`bg-white rounded-full ${className || ""}`}
       style={style}
       referrerPolicy="no-referrer"
       {...props}

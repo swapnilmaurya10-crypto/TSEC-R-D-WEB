@@ -131,17 +131,17 @@ export const Facilities: React.FC = () => {
       
       {/* Page header */}
       <section className="text-center max-w-xl mx-auto space-y-3">
-        <h2 className="text-2xl md:text-4xl font-serif font-black text-blue-950 leading-none">
+        <h2 className="text-xl md:text-3xl lg:text-4xl font-serif font-black text-[#4a040d] tracking-tight leading-none">
           Facilities &amp; Resources
         </h2>
-        <div className="w-12 h-1 bg-blue-600 mx-auto mt-2"></div>
+        <div className="w-12 h-1 bg-[#c8922a] mx-auto mt-2"></div>
       </section>
 
       {/* Photo Gallery "Lab Photos" */}
       <section className="space-y-6">
         <div className="border-b border-slate-200 pb-3 flex items-center gap-2">
-          <Microscope className="w-5 h-5 text-blue-600" />
-          <h3 className="text-lg font-bold text-blue-950 uppercase tracking-tight font-serif">
+          <Microscope className="w-5 h-5 text-[#7a0c1a]" />
+          <h3 className="text-lg font-bold text-[#4a040d] uppercase tracking-tight font-serif">
             LABS PROVIDED BY US
           </h3>
         </div>
@@ -155,7 +155,7 @@ export const Facilities: React.FC = () => {
               transition={{ duration: 0.4, delay: i * 0.04 }}
               whileHover={{ y: -6 }}
               onClick={() => setSelectedLab(lab)}
-              className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-lg shadow-blue-500/5 relative group cursor-pointer flex flex-col justify-between"
+              className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-lg shadow-red-950/5 relative group cursor-pointer flex flex-col justify-between"
             >
               <div className="relative overflow-hidden h-52">
                 <img 
@@ -176,7 +176,7 @@ export const Facilities: React.FC = () => {
                 </span>
               </div>
               <div className="p-5 flex-grow flex items-center justify-start">
-                <h4 className="text-base font-bold text-blue-950 font-serif group-hover:text-blue-700 transition-colors leading-tight text-left">
+                <h4 className="text-base font-bold text-[#4a040d] font-serif group-hover:text-[#7a0c1a] transition-colors leading-tight text-left">
                   {lab.title}
                 </h4>
               </div>
@@ -186,10 +186,10 @@ export const Facilities: React.FC = () => {
       </section>
 
       {/* Downloadable Institutional Templates Column */}
-      <section className="space-y-6 bg-white text-slate-800 rounded-3xl p-6 md:p-8 border border-slate-205 shadow-lg shadow-blue-900/5">
+      <section className="space-y-6 bg-white text-slate-800 rounded-3xl p-6 md:p-8 border border-slate-205 shadow-lg shadow-red-950/5">
         <div className="space-y-1.5 border-b border-slate-100 pb-4">
-          <span className="text-blue-600 text-[10px] font-black uppercase tracking-widest block">Governance Forms</span>
-          <h3 className="text-lg md:text-xl font-serif font-black text-blue-950 animate-fade-in">
+          <span className="text-[#7a0c1a] text-[10px] font-black uppercase tracking-widest block">Governance Forms</span>
+          <h3 className="text-lg md:text-xl font-serif font-black text-[#4a040d] animate-fade-in">
             Intellectual &amp; Administrative Resources
           </h3>
           <p className="text-slate-600 text-[11px] max-w-sm">
@@ -209,14 +209,14 @@ export const Facilities: React.FC = () => {
             <motion.div
               key={res.name}
               whileHover={{ scale: 1.02 }}
-              className="bg-slate-50 rounded-2xl border border-slate-100 p-5 flex items-center justify-between gap-4 hover:border-blue-500 transition-colors cursor-pointer"
+              className="bg-slate-50 rounded-2xl border border-slate-100 p-5 flex items-center justify-between gap-4 hover:border-rose-300 transition-colors cursor-pointer"
             >
               <div className="space-y-1">
-                <div className="text-[9px] font-mono font-black uppercase text-blue-600 tracking-wider font-extrabold">{res.type}</div>
-                <h4 className="text-xs font-bold text-blue-950 leading-tight">{res.name}</h4>
+                <div className="text-[9px] font-mono font-black uppercase text-[#7a0c1a] tracking-wider font-extrabold">{res.type}</div>
+                <h4 className="text-xs font-bold text-[#4a040d] leading-tight">{res.name}</h4>
                 <p className="text-[10px] text-slate-500">{res.info}</p>
               </div>
-              <div className="p-2 bg-white border border-slate-200 hover:bg-blue-50 rounded-xl text-blue-650 transition-all">
+              <div className="p-2 bg-white border border-slate-200 hover:bg-rose-50 rounded-xl text-[#7a0c1a] transition-all">
                 <Download className="w-3.5 h-3.5" />
               </div>
             </motion.div>

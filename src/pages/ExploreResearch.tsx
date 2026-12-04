@@ -17,12 +17,12 @@ const TiltCard: React.FC<TiltCardProps> = ({ domain, index }) => {
   // Map icon strings to Lucide elements
   const renderIcon = (name: string) => {
     switch (name) {
-      case "Brain": return <Brain className="w-6 h-6 text-blue-600" />;
-      case "Cpu": return <Cpu className="w-6 h-6 text-blue-600" />;
-      case "Database": return <Database className="w-6 h-6 text-blue-600" />;
-      case "Zap": return <Zap className="w-6 h-6 text-blue-600" />;
-      case "Settings": return <Settings className="w-6 h-6 text-blue-600" />;
-      default: return <Cpu className="w-6 h-6 text-blue-600" />;
+      case "Brain": return <Brain className="w-6 h-6 text-[#7a0c1a]" />;
+      case "Cpu": return <Cpu className="w-6 h-6 text-[#7a0c1a]" />;
+      case "Database": return <Database className="w-6 h-6 text-[#7a0c1a]" />;
+      case "Zap": return <Zap className="w-6 h-6 text-[#7a0c1a]" />;
+      case "Settings": return <Settings className="w-6 h-6 text-[#7a0c1a]" />;
+      default: return <Cpu className="w-6 h-6 text-[#7a0c1a]" />;
     }
   };
 
@@ -62,27 +62,27 @@ const TiltCard: React.FC<TiltCardProps> = ({ domain, index }) => {
         transition: isHovered ? "none" : "transform 0.4s ease",
         transformStyle: "preserve-3d"
       }}
-      className="bg-white border border-slate-100 hover:border-blue-400 rounded-3xl p-6 shadow-lg shadow-blue-900/10 relative overflow-hidden group cursor-pointer transition-all font-sans"
+      className="bg-white border border-slate-100 hover:border-rose-300 rounded-3xl p-6 shadow-lg shadow-red-950/5 relative overflow-hidden group cursor-pointer transition-all font-sans"
     >
       {/* Visual background gloss elements */}
-      <div className="absolute -right-16 -top-16 w-32 h-32 rounded-full bg-blue-500/5 pointer-events-none"></div>
+      <div className="absolute -right-16 -top-16 w-32 h-32 rounded-full bg-rose-500/5 pointer-events-none"></div>
 
       {/* Foreground contents */}
       <div style={{ transform: "translateZ(40px)" }} className="space-y-6">
         
         {/* Top Header Row */}
         <div className="flex items-center justify-between gap-4">
-          <div className="p-3 bg-blue-50 rounded-2xl border border-slate-100 inline-block shadow-2xs group-hover:scale-105 transition-transform duration-350">
+          <div className="p-3 bg-rose-50 rounded-2xl border border-rose-200 inline-block shadow-2xs group-hover:scale-105 transition-transform duration-350">
             {renderIcon(domain.iconName)}
           </div>
-          <span className="font-mono text-[10px] font-bold text-slate-400 group-hover:text-blue-600 transition-colors">
-            ACADEMIC DEPT 0{index + 1}
+          <span className="font-mono text-[10px] font-bold text-slate-400 group-hover:text-[#7a0c1a] transition-colors">
+            ACADEMIC DEPT {domain.deptNumber || `0${index + 1}`}
           </span>
         </div>
 
         {/* Text Details */}
         <div className="space-y-2 text-left">
-          <h3 className="text-sm font-bold font-serif text-blue-955 group-hover:text-blue-805 transition-colors leading-snug">
+          <h3 className="text-sm font-bold font-serif text-[#4a040d] group-hover:text-[#7a0c1a] transition-colors leading-snug">
             {domain.title}
           </h3>
           <p className="text-slate-600 text-xs leading-relaxed">
@@ -94,14 +94,14 @@ const TiltCard: React.FC<TiltCardProps> = ({ domain, index }) => {
         <div className="space-y-2 border-t border-slate-100 pt-4 text-left font-sans" style={{ transform: "translateZ(30px)" }}>
           {domain.detailedPoints.map((point, idx) => (
             <div key={idx} className="flex gap-2 items-start text-[11px] text-slate-655 font-medium">
-              <CheckCircle className="w-3.5 h-3.5 text-blue-600 flex-shrink-0 mt-0.5" />
+              <CheckCircle className="w-3.5 h-3.5 text-[#7a0c1a] flex-shrink-0 mt-0.5" />
               <span>{point}</span>
             </div>
           ))}
         </div>
 
         {/* CTA link details */}
-        <div className="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-widest pt-4 font-sans group-hover:text-blue-800 transition-colors">
+        <div className="flex items-center gap-2 text-xs font-bold text-[#7a0c1a] uppercase tracking-widest pt-4 font-sans group-hover:text-[#4a040d] transition-colors">
           Initiate Inquiries <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
         </div>
 
@@ -116,10 +116,10 @@ export const ExploreResearch: React.FC = () => {
       
       {/* Intro Header Section */}
       <section className="text-center max-w-2xl mx-auto space-y-3">
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-black text-blue-950 leading-tight">
+        <h2 className="text-xl md:text-3xl lg:text-4xl font-serif font-black text-[#4a040d] tracking-tight leading-none">
           Research Areas
         </h2>
-        <div className="w-12 h-1 bg-blue-600 mx-auto mt-2"></div>
+        <div className="w-12 h-1 bg-[#c8922a] mx-auto mt-2"></div>
       </section>
 
       {/* Grid of TILTING 3D Cards */}
@@ -134,17 +134,17 @@ export const ExploreResearch: React.FC = () => {
       </section>
 
       {/* Collaborative proposal focus */}
-      <section className="bg-slate-50 text-slate-800 p-6 md:p-8 rounded-3xl border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-8 mt-12 relative overflow-hidden shadow-lg shadow-blue-500/5 text-left">
+      <section className="bg-slate-50 text-slate-800 p-6 md:p-8 rounded-3xl border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-8 mt-12 relative overflow-hidden shadow-lg shadow-red-950/5 text-left">
         <div className="space-y-2 max-w-xl">
-          <h4 className="text-lg font-bold font-serif text-blue-955">Have a custom multidisciplinary proposal?</h4>
+          <h4 className="text-lg font-bold font-serif text-[#4a040d]">Have a custom multidisciplinary proposal?</h4>
           <p className="text-slate-600 text-xs md:text-sm font-sans">
             We regularly formulate advisory consortiums mapping diverse skills across different departments to draft comprehensive project statements.
           </p>
         </div>
         <Link
           id="cta_explore_mou"
-          to="/partner"
-          className="bg-blue-900 hover:bg-blue-955 text-white font-bold px-6 py-3.5 rounded-xl transition-all duration-200 text-xs uppercase tracking-widest shrink-0 shadow-lg"
+          to="/contact"
+          className="bg-[#4a040d] hover:bg-[#3b030b] text-white font-bold px-6 py-3.5 rounded-xl transition-all duration-200 text-xs uppercase tracking-widest shrink-0 shadow-lg"
         >
           Draft Advisory Proposal &rarr;
         </Link>

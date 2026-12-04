@@ -190,10 +190,10 @@ const PatentCard: React.FC<{ patent: Patent; index: number }> = ({ patent, index
 
   const renderIcon = (name: string) => {
     switch (name) {
-      case "Cpu": return <Cpu className="w-6 h-6 text-blue-600" />;
-      case "Shield": return <Shield className="w-6 h-6 text-blue-600" />;
-      case "Layers": return <Layers className="w-6 h-6 text-blue-600" />;
-      default: return <Cpu className="w-6 h-6 text-blue-600" />;
+      case "Cpu": return <Cpu className="w-6 h-6 text-[#7a0c1a]" />;
+      case "Shield": return <Shield className="w-6 h-6 text-[#7a0c1a]" />;
+      case "Layers": return <Layers className="w-6 h-6 text-[#7a0c1a]" />;
+      default: return <Cpu className="w-6 h-6 text-[#7a0c1a]" />;
     }
   };
 
@@ -212,20 +212,20 @@ const PatentCard: React.FC<{ patent: Patent; index: number }> = ({ patent, index
         transition: isHovered ? "none" : "transform 0.4s ease",
         transformStyle: "preserve-3d"
       }}
-      className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-lg shadow-blue-500/5 relative overflow-hidden group cursor-pointer hover:border-blue-300 transition-all animate-fade-in"
+      className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-lg shadow-red-950/5 relative overflow-hidden group cursor-pointer hover:border-rose-300 transition-all animate-fade-in"
     >
-      <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 rounded-full blur-2xl pointer-events-none"></div>
+      <div className="absolute top-0 right-0 w-24 h-24 bg-rose-500/5 rounded-full blur-2xl pointer-events-none"></div>
       
       <div style={{ transform: "translateZ(30px)" }} className="space-y-4 font-sans text-left">
         {/* Header Icon + Badge row */}
         <div className="flex items-center justify-between">
-          <div className="p-3 bg-blue-50 rounded-2xl border border-blue-100 inline-block">
+          <div className="p-3 bg-rose-50 rounded-2xl border border-rose-200 inline-block">
             {renderIcon(patent.iconName)}
           </div>
           <span className={`text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border ${
             patent.status === "Granted"
               ? "bg-emerald-50 text-emerald-700 border-emerald-100"
-              : "bg-blue-50 text-blue-700 border-blue-105"
+              : "bg-rose-50 text-[#7a0c1a] border-rose-200"
           }`}>
             Status: {patent.status}
           </span>
@@ -233,8 +233,8 @@ const PatentCard: React.FC<{ patent: Patent; index: number }> = ({ patent, index
 
         {/* Content Details */}
         <div className="space-y-2">
-          <span className="text-[10px] uppercase font-bold tracking-widest text-blue-600">{patent.type}</span>
-          <h4 className="text-base font-bold text-blue-955 font-serif leading-snug group-hover:text-blue-700 transition-colors">
+          <span className="text-[10px] uppercase font-bold tracking-widest text-[#7a0c1a]">{patent.type}</span>
+          <h4 className="text-base font-bold text-[#4a040d] font-serif leading-snug group-hover:text-[#7a0c1a] transition-colors">
             {patent.title}
           </h4>
         </div>
@@ -288,10 +288,10 @@ export const PatentsPublications: React.FC = () => {
       
       {/* Intro Header Section */}
       <section className="text-center max-w-2xl mx-auto space-y-3">
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-black text-blue-950 leading-tight">
+        <h2 className="text-xl md:text-3xl lg:text-4xl font-serif font-black text-[#4a040d] tracking-tight leading-none">
           Patents &amp; Publications
         </h2>
-        <div className="w-12 h-1 bg-blue-600 mx-auto mt-2"></div>
+        <div className="w-12 h-1 bg-[#c8922a] mx-auto mt-2"></div>
       </section>
 
       {/* Dynamic 3D Tab Menu */}
@@ -301,8 +301,8 @@ export const PatentsPublications: React.FC = () => {
             onClick={() => { setActiveTab("patents"); setSearchQuery(""); }}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md font-sans border-2 ${
               activeTab === "patents"
-                ? "bg-white text-blue-950 border-blue-950 border-b-4 border-b-blue-900"
-                : "bg-slate-50 text-slate-900 border-slate-800 hover:border-blue-700"
+                ? "bg-white text-[#4a040d] border-[#4a040d] border-b-4 border-b-[#7a0c1a]"
+                : "bg-slate-50 text-slate-900 border-slate-800 hover:border-[#7a0c1a] hover:text-[#4a040d]"
             }`}
           >
             <Award className="w-4 h-4" />
@@ -312,8 +312,8 @@ export const PatentsPublications: React.FC = () => {
             onClick={() => { setActiveTab("publications"); setSearchQuery(""); }}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md font-sans border-2 ${
               activeTab === "publications"
-                ? "bg-white text-blue-950 border-blue-950 border-b-4 border-b-blue-900"
-                : "bg-slate-50 text-slate-900 border-slate-800 hover:border-blue-700"
+                ? "bg-white text-[#4a040d] border-[#4a040d] border-b-4 border-b-[#7a0c1a]"
+                : "bg-slate-50 text-slate-900 border-slate-800 hover:border-[#7a0c1a] hover:text-[#4a040d]"
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -329,7 +329,7 @@ export const PatentsPublications: React.FC = () => {
             placeholder={activeTab === "patents" ? "Search patents..." : "Search papers..."}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 placeholder-slate-400 text-slate-800 rounded-xl py-2 px-10 text-xs focus:outline-hidden focus:bg-white focus:border-blue-500 font-medium font-sans"
+            className="w-full bg-slate-50 border border-slate-200 placeholder-slate-400 text-slate-800 rounded-xl py-2 px-10 text-xs focus:outline-hidden focus:bg-white focus:border-[#7a0c1a] font-medium font-sans"
           />
         </div>
       </div>
@@ -371,8 +371,8 @@ export const PatentsPublications: React.FC = () => {
             >
               {/* Publication Table Section */}
               <div className="space-y-4">
-                <div className="border-l-4 border-blue-600 pl-3 py-1">
-                  <h3 className="text-base font-extrabold text-blue-955 tracking-tight uppercase font-serif">
+                <div className="border-l-4 border-[#7a0c1a] pl-3 py-1">
+                  <h3 className="text-base font-extrabold text-[#4a040d] tracking-tight uppercase font-serif">
                     Research &amp; Technical Conference Index
                   </h3>
                   <p className="text-slate-600 text-[11px] font-sans">
@@ -385,7 +385,7 @@ export const PatentsPublications: React.FC = () => {
                     No publications found in index matching your search term.
                   </div>
                 ) : (
-                  <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-lg shadow-blue-500/5">
+                  <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-lg shadow-red-950/5">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse">
                         <thead>
@@ -407,10 +407,10 @@ export const PatentsPublications: React.FC = () => {
                               <td className="py-3.5 px-4 text-center font-mono font-bold text-slate-500">
                                 {pub.id}
                               </td>
-                              <td className="py-3.5 px-4 font-bold text-blue-955 leading-snug group-hover:text-blue-700 transition-colors">
+                              <td className="py-3.5 px-4 font-bold text-[#4a040d] leading-snug group-hover:text-[#7a0c1a] transition-colors">
                                 {pub.title}
                               </td>
-                              <td className="py-3.5 px-4 text-blue-600 font-medium leading-relaxed">
+                              <td className="py-3.5 px-4 text-[#7a0c1a] font-medium leading-relaxed">
                                 {pub.authors}
                               </td>
                               <td className="py-3.5 px-4 text-slate-700 italic font-serif">
@@ -423,7 +423,7 @@ export const PatentsPublications: React.FC = () => {
                                 <span className={`inline-block text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                                   pub.type === "Journal"
                                     ? "bg-emerald-50 text-emerald-700 border-emerald-100"
-                                    : "bg-blue-50 text-blue-700 border-blue-100"
+                                    : "bg-rose-50 text-[#7a0c1a] border-rose-200"
                                 }`}>
                                   {pub.type}
                                 </span>
@@ -439,8 +439,8 @@ export const PatentsPublications: React.FC = () => {
 
               {/* Original Card Section */}
               <div className="space-y-4 pt-4 border-t border-slate-200">
-                <div className="border-l-4 border-blue-600 pl-3 py-1">
-                  <h3 className="text-base font-extrabold text-blue-955 tracking-tight uppercase font-serif">
+                <div className="border-l-4 border-[#7a0c1a] pl-3 py-1">
+                  <h3 className="text-base font-extrabold text-[#4a040d] tracking-tight uppercase font-serif">
                     Featured High-Impact Scholarly Journals
                   </h3>
                   <p className="text-slate-600 text-[11px] font-sans">
@@ -460,20 +460,20 @@ export const PatentsPublications: React.FC = () => {
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.3, delay: idx * 0.05 }}
-                        className="bg-white border border-slate-200 rounded-3xl p-6 shadow-lg shadow-blue-500/5 hover:border-blue-300 transition-all flex flex-col md:flex-row justify-between gap-6"
+                        className="bg-white border border-slate-200 rounded-3xl p-6 shadow-lg shadow-red-950/5 hover:border-rose-300 transition-all flex flex-col md:flex-row justify-between gap-6"
                       >
                         <div className="space-y-3 flex-1 font-sans">
                           <div className="flex flex-wrap items-center gap-2">
                             {pub.indexes.map((tag) => (
                               <span
                                 key={tag}
-                                className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100"
+                                className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-[#7a0c1a] border border-rose-200"
                               >
                                 {tag}
                               </span>
                             ))}
                             {pub.impactFactor && (
-                              <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-750 border border-blue-100">
+                              <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-[#7a0c1a] border border-rose-200">
                                 {pub.impactFactor}
                               </span>
                             )}
@@ -483,10 +483,10 @@ export const PatentsPublications: React.FC = () => {
                           </div>
 
                           <div>
-                            <h4 className="text-base font-bold text-blue-955 leading-snug">
+                            <h4 className="text-base font-bold text-[#4a040d] leading-snug">
                               {pub.title}
                             </h4>
-                            <p className="text-xs font-semibold text-blue-600 mt-1">
+                            <p className="text-xs font-semibold text-[#7a0c1a] mt-1">
                               Authors: <span className="text-slate-600 font-medium">{pub.authors}</span>
                             </p>
                             <p className="text-xs text-slate-500 italic mt-0.5 font-serif">
@@ -505,7 +505,7 @@ export const PatentsPublications: React.FC = () => {
                             target="_blank"
                             referrerPolicy="no-referrer"
                             rel="noopener noreferrer"
-                            className="px-3.5 py-2 bg-blue-900 hover:bg-blue-955 text-white transition-colors rounded-xl text-[10px] uppercase tracking-widest font-black flex items-center gap-1.5 shadow-sm font-sans"
+                            className="px-3.5 py-2 bg-[#4a040d] hover:bg-[#3b030b] text-white transition-colors rounded-xl text-[10px] uppercase tracking-widest font-black flex items-center gap-1.5 shadow-sm font-sans"
                           >
                             Read Paper <ExternalLink className="w-3 h-3" />
                           </a>

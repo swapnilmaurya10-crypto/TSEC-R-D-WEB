@@ -49,7 +49,7 @@ export const Canvas3DNodes: React.FC = () => {
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Deep, immersive radial gradient background to augment indigo blue container
+      // Deep, immersive radial gradient background in Royal Red / Burgundy
       const bgGrad = ctx.createRadialGradient(
         width / 2,
         height / 2,
@@ -58,8 +58,8 @@ export const Canvas3DNodes: React.FC = () => {
         height / 2,
         Math.max(width, height) * 0.85
       );
-      bgGrad.addColorStop(0, "rgba(23, 27, 85, 0.45)");
-      bgGrad.addColorStop(0.5, "rgba(10, 15, 52, 0.2)");
+      bgGrad.addColorStop(0, "rgba(75, 7, 18, 0.5)");
+      bgGrad.addColorStop(0.5, "rgba(42, 4, 10, 0.25)");
       bgGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
@@ -122,14 +122,14 @@ export const Canvas3DNodes: React.FC = () => {
 
           const y = wave1 + wave2 + mouseRipple;
 
-          // Height-based colors combining gold-amber (#c8922a) and high-tech blue
+          // Height-based colors combining royal gold-amber (#c8922a) and royal crimson-ruby (#dc2626)
           const normY = (y + 60) / 120; // normalized range 0 - 1
           const goldAlpha = Math.max(0, Math.min(1, normY));
-          const blueAlpha = 1 - goldAlpha;
+          const redAlpha = 1 - goldAlpha;
 
-          const rCol = Math.floor(200 * goldAlpha + 45 * blueAlpha);
-          const gCol = Math.floor(146 * goldAlpha + 90 * blueAlpha);
-          const bCol = Math.floor(42 * goldAlpha + 220 * blueAlpha);
+          const rCol = Math.floor(220 * goldAlpha + 225 * redAlpha);
+          const gCol = Math.floor(155 * goldAlpha + 28 * redAlpha);
+          const bCol = Math.floor(45 * goldAlpha + 45 * redAlpha);
 
           const proj = project(x, y, z);
 
